@@ -8,7 +8,7 @@ const particles = Array.from({ length: 100 }, (_, index) => {
     height: `${2 + ((index * 3) % 4)}px`,
     animationDuration: `${duration}s`,
     animationDelay: `${delay}s`,
-    opacity: 0.35 + ((index * 13) % 55) / 100,
+    opacity: 0.42 + ((index * 13) % 55) / 100,
   };
 });
 
