@@ -279,6 +279,7 @@ a:hover { color: var(--accent); }
 
 /* reduce size on smaller screens so they don't intrude */
 @media (max-width: 991px) {
+  .hero-logos { display: none; }
   .hero-logo { width: 110px; opacity: 0.16; animation-duration: 9s; }
   .hero-logo.logo-1 { left: 3%; top: 4%; opacity: 0.18; }
   .hero-logo.logo-2 { right: 6%; bottom: 10%; opacity: 0.17; }

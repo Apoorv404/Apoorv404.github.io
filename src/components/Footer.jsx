@@ -12,7 +12,7 @@ export default function Footer() {
           <a href="https://linkedin.com/in/apoorv-jadhav404" target="_blank" rel="noreferrer"><FaLinkedin /></a>
           <a href="https://www.hackerrank.com/profile/Apoorv404" target="_blank" rel="noreferrer"><FaHackerrank /></a>
           <a href="https://leetcode.com/u/Apoorv404" target="_blank" rel="noreferrer"><SiLeetcode /></a>
-          <a href="https://x.com/ApoorvJadhav" target="_blank" rel="noreferrer"><FaXTwitter /></a>
+          <a href="https://x.com/whoisApoorv" target="_blank" rel="noreferrer"><FaXTwitter /></a>
         </div>
         <p>© {new Date().getFullYear()} Apoorv Jadhav</p>
       </Container>
