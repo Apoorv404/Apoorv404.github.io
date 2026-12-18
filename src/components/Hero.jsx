@@ -7,30 +7,6 @@ const roles = [
   "Developer",
 ];
 
-const skills = [
-  "Linux",
-  "Python",
-  "Java",
-  "SQL",
-  "Jira",
-  "Git",
-  "Postman",
-  "React",
-  "Bootstrap",
-  "Flask",
-  "Selenium",
-  "ApachePOI",
-  "TestNG",
-  "Cucumber",
-  "BeautifulSoup",
-  "TensorFlow",
-  "PyTorch",
-  "NumPy",
-  "Pandas",
-  "Scikit-Learn",
-  "MongoDB",
-];
-
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [logoMotion] = useState(() =>
@@ -130,20 +106,6 @@ export default function Hero() {
         >
           Resume
         </Button>
-
-        <div className="skills-container" data-aos="fade-up">
-          <h3 className="skills-title mb-4">Tech Stack</h3>
-          <div className="skills-grid">
-            {skills.map((skill) => (
-              <span
-                className="skill"
-                key={skill}
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
       </Container>
     </section>
   );

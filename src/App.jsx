@@ -2,6 +2,7 @@ import { lazy, Suspense, useState, useEffect } from "react";
 import AOS from "aos";
 import AppNavbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import TechStack from "./components/TechStack";
 import Footer from "./components/Footer";
 import Background from "./components/Background";
 
@@ -66,7 +67,12 @@ function App() {
 
       <AppNavbar activeSection={activeSection} setActiveSection={setActiveSection} />
 
-      {activeSection === "home" && <Hero />}
+      {activeSection === "home" && (
+        <>
+          <Hero />
+          <TechStack />
+        </>
+      )}
 
       {activeSection !== "home" && (
         <div className="page-container">
