@@ -64,7 +64,7 @@ function App() {
     <div className="dark-mode">
       <Background />
 
-      <AppNavbar setActiveSection={setActiveSection} />
+      <AppNavbar activeSection={activeSection} setActiveSection={setActiveSection} />
 
       {activeSection === "home" && <Hero />}
 

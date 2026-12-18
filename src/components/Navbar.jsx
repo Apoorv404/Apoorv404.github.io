@@ -1,20 +1,30 @@
 import { Navbar, Nav, Container } from "react-bootstrap";
 
-export default function AppNavbar({ setActiveSection }) {
+const sections = ["Home", "Projects", "Contact", "About"];
+
+export default function AppNavbar({ activeSection, setActiveSection }) {
   return (
-    <Navbar expand="lg" variant="dark" className="navbar-custom" sticky="top">
+    <Navbar expand="lg" variant="dark" className="navbar-custom" sticky="top" collapseOnSelect>
       <Container>
         <Navbar.Brand href="/" className="navbar-brand-custom">
           Apoorv
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ms-auto">
-            <Nav.Link onClick={() => setActiveSection("home")} className="nav-link-custom">Home</Nav.Link>
-            <Nav.Link onClick={() => setActiveSection("projects")} className="nav-link-custom">Projects</Nav.Link>
-            <Nav.Link onClick={() => setActiveSection("contact")} className="nav-link-custom">Contact</Nav.Link>
-            <Nav.Link onClick={() => setActiveSection("about")} className="nav-link-custom">About</Nav.Link>
-
+          <Nav className="ms-auto" activeKey={activeSection} onSelect={setActiveSection}>
+            {sections.map((label) => {
+              const section = label.toLowerCase();
+              return (
+                <Nav.Link
+                  key={section}
+                  eventKey={section}
+                  className="nav-link-custom"
+                  aria-current={activeSection === section ? "page" : undefined}
+                >
+                  {label}
+                </Nav.Link>
+              );
+            })}
           </Nav>
         </Navbar.Collapse>
       </Container>
