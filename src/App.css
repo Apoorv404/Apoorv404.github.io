@@ -775,6 +775,33 @@ a:hover { color: var(--accent); }
   color: #dcdcdc;
 }
 
+.footer-meta,
+.visit-count {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.visit-count {
+  margin-left: 0.5rem;
+  padding-left: 1rem;
+  border-left: 1px solid #444;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.visit-count svg,
+.visit-count strong {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 576px) {
+  .footer-meta { flex-direction: column; }
+  .visit-count { margin: 0; padding: 0; border: 0; }
+}
+
 
 /* ----------------------------
    Bootstrap overrides & small helpers

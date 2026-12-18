@@ -1,8 +1,9 @@
 import { Container } from "react-bootstrap";
 import { FaGithub, FaLinkedin, FaHackerrank, FaMugHot } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
+import { FiEye } from "react-icons/fi";
 
-export default function Footer() {
+export default function Footer({ totalVisits }) {
   return (
     <footer className="footer py-4">
       <Container className="text-center">
@@ -21,7 +22,15 @@ export default function Footer() {
             <FaMugHot aria-hidden="true" />
           </a>
         </div>
-        <p>© {new Date().getFullYear()} Apoorv Jadhav</p>
+        <p className="footer-meta">
+          <span>© {new Date().getFullYear()} Apoorv Jadhav</span>
+          {totalVisits != null && (
+            <span className="visit-count">
+              <FiEye aria-hidden="true" />
+              Total visits <strong>{totalVisits.toLocaleString()}</strong>
+            </span>
+          )}
+        </p>
       </Container>
     </footer>
   );
