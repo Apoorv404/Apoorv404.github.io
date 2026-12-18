@@ -9,9 +9,43 @@ export default function Projects() {
         <AnimatedTitle className="section-title text-center mb-5">
           Projects
         </AnimatedTitle>
-        <Row>
+        <Row xs={1} md={3} className="justify-content-center">
+          {/* InkMyCV */}
+          <Col className="mb-4">
+            <Card className="project-card">
+              <Card.Body>
+                <Card.Title>InkMyCV</Card.Title>
+                <Card.Text>
+                  A free résumé builder with customizable sections, a live preview,
+                  ATS readiness checks, optional AI feedback, and watermark-free
+                  PDF export.
+                </Card.Text>
+                <div className="d-flex justify-content-between">
+                  <Button
+                    variant="link"
+                    className="btn-project btn-sm"
+                    href="https://inkmycv.onrender.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <FiExternalLink className="me-1" /> Live Demo
+                  </Button>
+                  <Button
+                    variant="link"
+                    className="btn-project btn-sm"
+                    href="https://github.com/Apoorv404/InkMyCV"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <FiGithub className="me-1" /> GitHub
+                  </Button>
+                </div>
+              </Card.Body>
+            </Card>
+          </Col>
+
           {/* Quantum Image Classifier */}
-          <Col md={4} className="mb-4">
+          <Col className="mb-4">
             <Card className="project-card">
               <Card.Body>
                 <Card.Title>Quantum Image Classifier</Card.Title>
@@ -44,7 +78,7 @@ export default function Projects() {
           </Col>
 
           {/* Workout Tracker */}
-          <Col md={4} className="mb-4">
+          <Col className="mb-4">
             <Card className="project-card">
               <Card.Body>
                 <Card.Title>Workout Tracker</Card.Title>
@@ -71,7 +105,7 @@ export default function Projects() {
           </Col>
 
           {/* Wi-Fi Speed Complaint Bot */}
-          <Col md={4} className="mb-4">
+          <Col className="mb-4">
             <Card className="project-card">
               <Card.Body>
                 <Card.Title>Wi-Fi Speed Complaint Bot</Card.Title>

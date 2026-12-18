@@ -623,6 +623,7 @@ a:hover { color: var(--accent); }
   background: transparent;
 }
 .project-card {
+  height: 100%;
   background: var(--surface);
   border-radius: 16px;
   border: 1px solid var(--card-border);
@@ -659,8 +660,12 @@ a:hover { color: var(--accent); }
   box-shadow: 0 12px 30px rgba(0,0,0,0.6);
   background: #1e1e1e;
 }
+.project-card .card-body {
+  display: flex;
+  flex-direction: column;
+}
 .project-card .card-title { font-weight: 700; }
-.project-card p { color: #d3d3d3; }
+.project-card p { color: #d3d3d3; flex-grow: 1; }
 
 /* Project buttons (separate from global .btn-accent) */
 .btn-project {
