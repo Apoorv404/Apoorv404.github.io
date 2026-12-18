@@ -26,3 +26,6 @@ dist-ssr
 # images
 /public/pfp1.png
 /public/pfp2.png
+
+# Local project instructions
+/AGENTS.md
