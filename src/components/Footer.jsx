@@ -1,7 +1,37 @@
-import { Container } from "react-bootstrap";
+import { Container, Dropdown } from "react-bootstrap";
 import { FaGithub, FaLinkedin, FaHackerrank, FaMugHot } from "react-icons/fa";
-import { SiLeetcode } from "react-icons/si";
-import { FiEye } from "react-icons/fi";
+import { SiBuymeacoffee, SiLeetcode } from "react-icons/si";
+import { FiArrowUpRight, FiEye } from "react-icons/fi";
+
+function SupportMenu() {
+  return (
+    <Dropdown drop="up" align="end" focusFirstItemOnShow="keyboard">
+      <Dropdown.Toggle
+        as="button"
+        type="button"
+        id="support-toggle"
+        bsPrefix="support-toggle"
+        aria-label="Support me with chai or coffee"
+        title="Support me"
+      >
+        <FaMugHot aria-hidden="true" />
+      </Dropdown.Toggle>
+      <Dropdown.Menu className="support-menu">
+        <Dropdown.Header>Choose a platform</Dropdown.Header>
+        <Dropdown.Item href="https://buymeachai.in/apoorv" target="_blank" rel="noreferrer">
+          <FaMugHot aria-hidden="true" color="#ffad66" />
+          Buy Me a Chai
+          <FiArrowUpRight aria-hidden="true" />
+        </Dropdown.Item>
+        <Dropdown.Item href="https://buymeacoffee.com/apoorvjadhav" target="_blank" rel="noreferrer">
+          <SiBuymeacoffee aria-hidden="true" color="#ffdd00" />
+          Buy Me a Coffee
+          <FiArrowUpRight aria-hidden="true" />
+        </Dropdown.Item>
+      </Dropdown.Menu>
+    </Dropdown>
+  );
+}
 
 export default function Footer({ totalVisits }) {
   return (
@@ -12,15 +42,7 @@ export default function Footer({ totalVisits }) {
           <a href="https://linkedin.com/in/apoorv-jadhav404" target="_blank" rel="noreferrer"><FaLinkedin /></a>
           <a href="https://www.hackerrank.com/profile/Apoorv404" target="_blank" rel="noreferrer"><FaHackerrank /></a>
           <a href="https://leetcode.com/u/Apoorv404" target="_blank" rel="noreferrer"><SiLeetcode /></a>
-          <a
-            href="https://buymeachai.in/apoorv"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Buy me a chai"
-            title="Buy me a chai"
-          >
-            <FaMugHot aria-hidden="true" />
-          </a>
+          <SupportMenu />
         </div>
         <p className="footer-meta">
           <span>© {new Date().getFullYear()} Apoorv Jadhav</span>
