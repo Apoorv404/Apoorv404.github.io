@@ -4,54 +4,48 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="theme-color" content="#030409" />
     <title>404 · Page not found | Apoorv Jadhav</title>
     <link rel="icon" href="/favicon.ico" />
+    <script type="module" src="/black-hole.js"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" />
     <style>
       body {
+        position: relative;
         margin: 0;
         min-height: 100vh;
         min-height: 100svh;
         display: grid;
         place-items: center;
         text-align: center;
-        background: #0b0b0b;
+        background: #030409;
         color: #f5f5f5;
         font-family: Poppins, system-ui, sans-serif;
       }
-      body::before {
-        content: "";
-        position: fixed;
+      canvas {
+        position: absolute;
         inset: 0;
-        --star: #ffffffaa 1px, transparent 1.6px;
-        --dust: #ffffff70 0.8px, transparent 1.5px;
-        --glow: white 1px, #ffffff35 2px, transparent 5px;
-        background:
-          radial-gradient(circle at 8% 22%, var(--glow)) 0 0 / 617px 547px,
-          radial-gradient(circle at 61% 76%, var(--glow)) 0 0 / 471px 409px,
-          radial-gradient(circle at 80% 65%, var(--star)) 0 0 / 379px 287px,
-          radial-gradient(circle at 16% 85%, var(--star)) 0 0 / 239px 353px,
-          radial-gradient(circle at 47% 12%, var(--star)) 0 0 / 307px 229px,
-          radial-gradient(circle at 33% 37%, var(--dust)) 0 0 / 331px 183px,
-          radial-gradient(circle at 63% 32%, var(--dust)) 0 0 / 199px 277px,
-          radial-gradient(circle at 92% 71%, var(--dust)) 0 0 / 241px 151px;
-        mask-image: radial-gradient(ellipse at center, transparent 15%, black 75%);
+        width: 100%;
+        height: 100%;
         pointer-events: none;
       }
-      main { padding: 3rem 1.25rem; position: relative; }
+      main {
+        position: relative;
+        padding: 2rem 1rem;
+      }
       .code {
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: clamp(4rem, 25vw, 11rem);
+        font-size: min(26vw, 32svh, 17rem);
         font-weight: 700;
         line-height: 1;
+        padding: 0.28em 0 0.12em;
+        text-shadow: 0 0.02em 0.09em #030409, 0 0 0.2em #030409;
       }
-      .planet {
-        width: 1.55em;
-        margin: 0 -0.07em;
-        filter: drop-shadow(0 0 0.16em #ffb70035);
+      .zero {
+        width: 1.72em;
+        height: 1em;
       }
       h1 { margin: 1.5rem 0 0.5rem; font-size: clamp(1.6rem, 5vw, 2.5rem); }
       p { margin: 0 auto 2rem; color: #bfc3c6; max-width: 30em; line-height: 1.7; }
@@ -71,35 +65,10 @@
     </style>
   </head>
   <body>
+    <canvas aria-hidden="true"></canvas>
     <main>
-      <div class="code" aria-hidden="true">
-        4
-        <svg class="planet" viewBox="0 0 240 184" fill="none">
-          <defs>
-            <radialGradient id="sunlight" cx="30%" cy="20%" r="82%">
-              <stop stop-color="#fff8ad" />
-              <stop offset=".45" stop-color="#ffcc00" />
-              <stop offset=".85" stop-color="#ed7100" />
-              <stop offset="1" stop-color="#963909" />
-            </radialGradient>
-            <clipPath id="globe"><circle r="68" /></clipPath>
-          </defs>
-          <g transform="translate(120 92) rotate(-23)">
-            <ellipse rx="121" ry="25" stroke="#ffbf31" stroke-width="6" />
-            <circle r="68" fill="url(#sunlight)" />
-            <g clip-path="url(#globe)" stroke="#fff7c4" opacity=".28">
-              <path d="M-68 -45 Q0 -16 68 -45 M-70 26 Q0 53 70 26" stroke-width="9" />
-              <path d="M-70 -29 Q0 0 70 -29 M-70 38 Q0 65 70 38" stroke-width="3" />
-            </g>
-            <path d="M-121 0 A121 25 0 0 0 121 0" stroke="#fff0ad" stroke-width="6" />
-            <path d="M-112 11 A125 27 0 0 0 112 11" stroke="#ffbd31" stroke-width="2" />
-          </g>
-          <circle cx="179" cy="154" r="5" fill="#ffcc00" />
-          <path d="M52 9l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" fill="white" />
-        </svg>
-        4
-      </div>
-      <h1>Page not found</h1>
+      <div class="code" aria-hidden="true">4<span class="zero">0</span>4</div>
+      <h1 aria-label="404 — Page not found">Page not found</h1>
       <p>This page may have moved, or the link may be incorrect.</p>
       <a href="/"><span aria-hidden="true">←</span> Back to home</a>
     </main>
