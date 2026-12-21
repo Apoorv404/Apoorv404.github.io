@@ -39,18 +39,11 @@ You can view the live website at: [https://Apoorv404.github.io](https://Apoorv40
      ```
 4. Open your browser and navigate to `http://localhost:5173` to view the website.
 ## Deployment
-Deployment is automated via GitHub Actions.
+In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
 
-On every push to the `main` branch:
+On pushes to `main`, the workflow installs dependencies from the lockfile with an npm cache, builds the project with Vite, and publishes `dist/` directly to GitHub Pages. To redeploy manually, use **Run workflow** in the repository’s **Actions** tab and select `main`.
 
-- The project is built using Vite
-
-- The `dist/` folder is deployed to the `gh-pages` branch
-
-You can also manually deploy using:
-```bash
-npm run deploy
-```
+Set the `VITE_API_URL` repository variable to include the live visitor counter in the production build.
 
 
 ## Contributing
