@@ -1,8 +1,6 @@
 import { Navbar, Nav, Container } from "react-bootstrap";
 
-const sections = ["Home", "Projects", "Contact", "About"];
-
-export default function AppNavbar({ activeSection, setActiveSection }) {
+export default function AppNavbar({ sections, activeSection }) {
   return (
     <Navbar expand="lg" variant="dark" className="navbar-custom" sticky="top" collapseOnSelect>
       <Container>
@@ -11,20 +9,18 @@ export default function AppNavbar({ activeSection, setActiveSection }) {
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ms-auto" activeKey={activeSection} onSelect={setActiveSection}>
-            {sections.map((label) => {
-              const section = label.toLowerCase();
-              return (
-                <Nav.Link
-                  key={section}
-                  eventKey={section}
-                  className="nav-link-custom"
-                  aria-current={activeSection === section ? "page" : undefined}
-                >
-                  {label}
-                </Nav.Link>
-              );
-            })}
+          <Nav className="ms-auto" activeKey={activeSection}>
+            {sections.map((section) => (
+              <Nav.Link
+                key={section}
+                eventKey={section}
+                href={section === "home" ? "#/" : `#/${section}`}
+                className="nav-link-custom"
+                aria-current={activeSection === section ? "page" : undefined}
+              >
+                {section[0].toUpperCase() + section.slice(1)}
+              </Nav.Link>
+            ))}
           </Nav>
         </Navbar.Collapse>
       </Container>

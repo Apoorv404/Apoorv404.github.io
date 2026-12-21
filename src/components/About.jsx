@@ -1,13 +1,9 @@
-import AnimatedTitle from "./AnimatedTitle";
+import ProfilePage from "./ProfilePage";
 
 export default function About() {
   return (
-    <section id="about" className="about" data-aos="fade-up">
-      <AnimatedTitle className="section-title text-center mb-5">
-        About Me
-      </AnimatedTitle>
-
-      <div className="about-card">
+    <ProfilePage id="about" title="About Me">
+      <div className="profile-card">
         <p>
           I am a Computer Science and Engineering (AI & ML) graduate passionate about
           solving problems with technology. I am currently working as a Programmer Analyst Trainee at Cognizant, where I am gaining valuable experience in Quality Engineering and Assurance (QEA) domain.
@@ -19,7 +15,7 @@ export default function About() {
       </div>
 
       {/* Education Section */}
-      <div className="about-card mt-5">
+      <div className="profile-card mt-5">
         <h3>Education</h3>
         <div className="timeline">
         <div className="timeline-item">
@@ -54,19 +50,8 @@ export default function About() {
         </div>
       </div>
 
-      {/* Achievements Section */}
-      <div className="about-card mt-5">
-        <h3>Achievements</h3>
-        <ul className="skills">
-          <li>5-Star Badge on HackerRank</li>
-          <li>Elite Badge in NPTEL Course</li>
-          <li>Certified Python Developer</li>
-          <li>Canonical Certified Ubuntu Linux Professional</li>
-        </ul>
-      </div>
-
       {/* Hobbies Section */}
-      <div className="about-card mt-5">
+      <div className="profile-card mt-5">
         <h3>Hobbies</h3>
         <ul className="skills">
           <li>Reading Science Novels</li>
@@ -76,6 +61,6 @@ export default function About() {
           <li>Exploring New Technologies</li>
         </ul>
       </div>
-    </section>
+    </ProfilePage>
   );
 }

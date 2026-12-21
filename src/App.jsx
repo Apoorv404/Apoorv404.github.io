@@ -7,16 +7,33 @@ import Footer from "./components/Footer";
 import Background from "./components/Background";
 import { watchVisits } from "./visits";
 
-const Projects = lazy(() => import("./components/Projects"));
-const Contact = lazy(() => import("./components/Contact"));
-const About = lazy(() => import("./components/About"));
+const pages = {
+  about: lazy(() => import("./components/About")),
+  experience: lazy(() => import("./components/Experience")),
+  projects: lazy(() => import("./components/Projects")),
+  certifications: lazy(() => import("./components/Certifications")),
+  contact: lazy(() => import("./components/Contact")),
+};
+const sections = ["home", ...Object.keys(pages)];
+
+function currentSection() {
+  const section = window.location.hash.replace(/^#\//, "");
+  return sections.includes(section) ? section : "home";
+}
 
 function App() {
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeSection, setActiveSection] = useState(currentSection);
+  const Page = pages[activeSection];
   const [totalVisits, setTotalVisits] = useState(null);
 
   useEffect(() => {
     AOS.init({ duration: 1000 });
+    function navigate() {
+      setActiveSection(currentSection());
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
   }, []);
 
   useEffect(() => {
@@ -29,16 +46,9 @@ function App() {
     <div className="dark-mode">
       <Background />
 
-      <AppNavbar activeSection={activeSection} setActiveSection={setActiveSection} />
+      <AppNavbar sections={sections} activeSection={activeSection} />
 
-      {activeSection === "home" && (
-        <>
-          <Hero />
-          <TechStack />
-        </>
-      )}
-
-      {activeSection !== "home" && (
+      {Page ? (
         <div className="page-container">
           <div className="page-content">
             <Suspense
@@ -48,17 +58,19 @@ function App() {
                 </div>
               }
             >
-              {activeSection === "projects" && <Projects />}
-              {activeSection === "contact" && <Contact />}
-              {activeSection === "about" && <About />}
+              <Page />
             </Suspense>
           </div>
 
           <Footer totalVisits={totalVisits} />
         </div>
+      ) : (
+        <>
+          <Hero />
+          <TechStack />
+          <Footer totalVisits={totalVisits} />
+        </>
       )}
-
-      {activeSection === "home" && <Footer totalVisits={totalVisits} />}
     </div>
   );
 }

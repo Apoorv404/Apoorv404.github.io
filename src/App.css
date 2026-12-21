@@ -355,16 +355,21 @@ a:hover { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .gradient-name { animation: none; }
 }
-.hero-subtitle {
+.hero-subtitle,
+.experience-timeline h3 {
   font-size: 1.25rem;
   font-weight: 600;
   color: #26efe9;
+}
+.hero-subtitle {
   margin-bottom: 0.8rem;
 }
-.hero-subtitle .at-symbol {
-  color: #bfc3c6;
+.hero-subtitle .at-symbol,
+.experience-timeline .at-symbol {
+  color: var(--muted);
 }
-.hero-subtitle .role {
+.hero-subtitle .role,
+.experience-timeline .role {
   color: #12a3ec;
 }
 .hero-subtitle a {
@@ -410,33 +415,25 @@ a:hover { color: var(--accent); }
 }
 
 
-/* ABOUT */
-.about {
+/* About, Experience and Certifications */
+.profile-page {
   padding: 100px 20px;
   max-width: 900px;
   margin: 0 auto;
   text-align: center;
 }
-.about h2 {
-  font-size: 2.4rem;
-  font-weight: 700;
-  margin-bottom: 20px;
-  color: var(--accent);
-}
-.about h3 {
-  color: var(--text);
-  font-weight: 700; margin-bottom: 1rem;
+.profile-page h2 {
+  font-size: min(8vw, 2.4rem);
 }
 
-.about p {
+.profile-page p {
   font-size: 1.2rem;
   line-height: 1.8;
   color: #ddd;
-  margin-bottom: 40px;
+  margin: 0;
 }
 
-/* Thin card/container used to separate About subsections (styled like project cards) */
-.about-card {
+.profile-card {
   position: relative;
   overflow: hidden;
   background: var(--bg);
@@ -447,7 +444,7 @@ a:hover { color: var(--accent); }
   box-shadow: 0 6px 18px rgba(0,0,0,0.45);
   text-align: center;
 }
-.about-card::before {
+.profile-card::before {
   content: "";
   position: absolute;
   top: 0;
@@ -467,14 +464,12 @@ a:hover { color: var(--accent); }
   mask-composite: exclude; 
   pointer-events: none;
 }
-.about-card h3 { margin-top: 0; margin-bottom: 10px; color: var(--accent); }
-.about-card p { margin: 0; color: #ddd; }
 
 @media (max-width: 768px) {
-  .about { padding: 56px 14px; }
-  .about-card { padding: 16px; margin: 10px 0; }
+  .profile-page { padding: 56px 14px; }
+  .profile-card { padding: 16px; margin: 10px 0; }
 }
-.about h3 {
+.profile-card > h3 {
   font-size: 1.8rem;
   font-weight: 600;
   margin-bottom: 25px;
@@ -504,7 +499,133 @@ a:hover { color: var(--accent); }
   transform: translateY(-3px);
 }
 
-/* Timeline  */
+/* Certifications */
+.certifications {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.certifications li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 1.25rem 0;
+}
+
+.certifications li + li {
+  border-top: 1px solid #303030;
+}
+
+.certifications h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.certifications a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #26efe9;
+  font-weight: 500;
+  padding: 0.4rem 0;
+}
+
+.certifications a:hover,
+.certifications a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 640px) {
+  .certifications li {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .certifications a {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+/* Work experience */
+.experience-timeline {
+  margin: 0 auto 0.5rem;
+  padding: 0 0 0 0.5rem;
+  max-width: 46rem;
+  list-style: none;
+  text-align: left;
+}
+
+.experience-timeline > li {
+  position: relative;
+  border-left: 2px solid rgb(255 204 0 / 60%);
+  padding-left: clamp(1rem, 3vw, 1.75rem);
+}
+
+.experience-timeline > li:not(:last-child) {
+  padding-bottom: 2rem;
+}
+
+.experience-timeline > li::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px var(--bg);
+}
+
+.experience-timeline header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.experience-timeline h3 {
+  margin: 0;
+}
+
+.experience-timeline ul li::marker {
+  color: var(--accent);
+}
+
+.experience-timeline .timeline-date {
+  margin: 0;
+}
+
+.experience-timeline p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.experience-timeline ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+  color: #ddd;
+  list-style: disc;
+}
+
+.experience-timeline ul li + li {
+  margin-top: 0.5rem;
+}
+
+/* Education timeline */
 .timeline {
   position: relative;
   margin: 50px auto;
