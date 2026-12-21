@@ -1,58 +1,68 @@
-# Apoorv404.github.io
+# Apoorv Jadhav’s portfolio
 
-![Vite](https://img.shields.io/badge/Built%20With-Vite-646CFF?logo=vite)
-![React](https://img.shields.io/badge/React-19-blue?logo=react)
-![Deployment](https://img.shields.io/badge/Deployed-GitHub%20Pages-black?logo=github)
+[**Visit the portfolio**](https://apoorv404.github.io/) · [About](https://apoorv404.github.io/#/about) · [Experience](https://apoorv404.github.io/#/experience) · [Projects](https://apoorv404.github.io/#/projects) · [Certifications](https://apoorv404.github.io/#/certifications) · [Contact](https://apoorv404.github.io/#/contact)
 
-This repository contains the source code for my personal website, which is built using React and GitHub Pages. The website showcases my portfolio and contact information.
+I built this portfolio with React 19, React Bootstrap, and Vite. On the home page, you can download my résumé or select a skill to see which tools I use together. About covers my education and interests. Experience has my work timeline, and Certifications groups my credentials and achievements.
 
-## Live Demo
-You can view the live website at: [https://Apoorv404.github.io](https://Apoorv404.github.io)
+## Featured projects
 
-## Features
-- Responsive design for optimal viewing on various devices
-- Interactive portfolio section with project details and links
-- Contact form for inquiries and collaboration
+| [InkMyCV](https://inkmycv.onrender.com/) | [TomaTidy](https://apoorv404.github.io/TomaTidy/) |
+| --- | --- |
+| [![InkMyCV résumé preview with an ATS score and AI feedback](public/projects/inkmycv.png)](https://inkmycv.onrender.com/) | [![TomaTidy Pomodoro timer and task checklist](public/projects/tomatidy.png)](https://apoorv404.github.io/TomaTidy/) |
+| Build a résumé, check ATS readiness, and export a watermark-free PDF. | Organize tasks on a Kanban board and work in Pomodoro sessions with notes and reminders. |
+| [Live demo](https://inkmycv.onrender.com/) · [Source code](https://github.com/Apoorv404/InkMyCV) | [Live demo](https://apoorv404.github.io/TomaTidy/) · [Source code](https://github.com/Apoorv404/TomaTidy) |
 
-## Technologies Used
-- React
-- Vite
-- GitHub Actions (for deployment automation)
-- GitHub Pages
+The [Projects page](https://apoorv404.github.io/#/projects) also includes a quantum image classifier, a workout tracker, and a Wi-Fi speed complaint bot.
 
-## Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Apoorv404/Apoorv404.github.io.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd Apoorv404.github.io
-   ```
-   2. Install dependencies:
-   ```bash
-   npm install
-    ``` 
-3. Start the development server:
-    ```bash 
-    npm run dev
-     ```
-4. Open your browser and navigate to `http://localhost:5173` to view the website.
-## Deployment
-In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+## Run locally
 
-On pushes to `main`, the workflow installs dependencies from the lockfile with an npm cache, builds the project with Vite, and publishes `dist/` directly to GitHub Pages. To redeploy manually, use **Run workflow** in the repository’s **Actions** tab and select `main`.
+Use Node.js 26 to match the deployment workflow, with npm installed.
 
-Set the `VITE_API_URL` repository variable to include the live visitor counter in the production build.
+```sh
+git clone https://github.com/Apoorv404/Apoorv404.github.io.git
+cd Apoorv404.github.io
+npm ci
+npm run dev
+```
 
+Open the URL printed by Vite, usually [http://localhost:5173](http://localhost:5173). No environment variables are required to start the site.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Build the production site in `dist/`. |
+| `npm run preview` | Serve the production build locally after building. |
+| `node --test tests/visits.test.js` | Check visit recording, read-only refreshes, and error handling. |
+
+## Update the portfolio
+
+- **Navigation** — [App.jsx](src/App.jsx) defines the page order and loads each page on demand. Hash links such as `#/projects` work on GitHub Pages without server redirects.
+- **Projects** — Edit `featuredProjects` in [Projects.jsx](src/components/Projects.jsx). Store preview images in [public/projects](public/projects). The current images are 1200 × 630 pixels.
+- **Work and credentials** — Update [Experience.jsx](src/components/Experience.jsx) and [Certifications.jsx](src/components/Certifications.jsx) with the newest entries first.
+- **Contact** — The form uses Formspree. If you fork the site, replace the form ID in [Contact.jsx](src/components/Contact.jsx) with your own before testing submissions.
+
+## Optional visitor counter
+
+Leave `VITE_API_URL` unset to hide the counter. To preview a real total without recording a visit, create `.env.development.local` with your API’s base URL and restart the development server.
+
+```dotenv
+VITE_API_URL=https://api.example.com
+VITE_VISITS_READ_ONLY=true
+```
+
+With read-only mode off, [the counter](src/visits.js) records one `POST /api/visit` per tab session using session storage. It refreshes via `GET /api/visits?days=1` every 30 seconds while the tab is visible. Both endpoints should return JSON with a nonnegative integer `totalVisits`.
+
+## Deploy to GitHub Pages
+
+Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. To enable the production counter, set the repository variable `VITE_API_URL` before building.
+
+The [deployment workflow](.github/workflows/deploy.yml) builds and publishes `dist/` on pushes to `main`. For a manual deployment, open **Actions → Deploy Vite App to GitHub Pages → Run workflow** and select `main`.
 
 ## Contributing
-Contributions are welcome! Please fork the repository and create a pull request with your changes.
 
-## License
-This project is licensed under the MIT License.
+Contributions are welcome. Fork the repository and open a pull request with your changes.
 
+## License and privacy
 
-## Caution
-- This repository is a personal project and may contain sensitive information. Please do not use any content from this repository without permission.
-- This website collects visitors' IP addresses and other information for analytics purposes.
+This project is licensed under the MIT License. Please ask before reusing my personal content.
+
+The live website collects visitors’ IP addresses and other information for analytics.
