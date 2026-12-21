@@ -752,6 +752,28 @@ a:hover { color: var(--accent); }
 .project-card .card-title { font-weight: 700; }
 .project-card p { color: #d3d3d3; flex-grow: 1; }
 
+.featured-project {
+  padding: 0;
+  color: var(--text);
+}
+
+.featured-project .card-img-top {
+  height: auto;
+}
+
+.featured-project .card-body {
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.featured-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
 /* Project buttons (separate from global .btn-accent) */
 .btn-project {
   background-color: var(--accent) !important;
