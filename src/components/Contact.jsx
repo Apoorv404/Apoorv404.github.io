@@ -4,28 +4,30 @@ import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
 import { useForm, ValidationError } from "@formspree/react";
 import AnimatedTitle from "./AnimatedTitle";
 
+function SubmissionAlert({ succeeded }) {
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setVisible(false), 5000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <Alert variant={succeeded ? "success" : "danger"} show={visible} transition={Fade}>
+      {succeeded
+        ? "✅ Thank you! Your message has been sent."
+        : "❌ Oops! Something went wrong. Try again."}
+    </Alert>
+  );
+}
+
 export default function Contact() {
   const [state, handleSubmit] = useForm("myzdvlka");
-  const [showSuccess, setShowSuccess] = useState(false);
-  const [showError, setShowError] = useState(false);
   const formRef = useRef(null);
 
   useEffect(() => {
-    if (state.succeeded) {
-      setShowSuccess(true);
-
-      if (formRef.current) {
-        formRef.current.reset();
-      }
-
-      setTimeout(() => setShowSuccess(false), 5000);
-    }
-
-    if (Array.isArray(state.errors) && state.errors.length > 0) {
-      setShowError(true);
-      setTimeout(() => setShowError(false), 5000);
-    }
-  }, [state.succeeded, state.errors]);
+    if (state.result) formRef.current?.reset();
+  }, [state.result]);
 
   return (
     <section id="contact" className="contact-modern py-5" data-aos="fade-up">
@@ -59,25 +61,9 @@ export default function Contact() {
 
           {/* Right Form */}
           <Col md={6}>
-            <Fade in={showSuccess}>
-              <div>
-                {showSuccess && (
-                  <Alert variant="success" transition={false}>
-                    ✅ Thank you! Your message has been sent.
-                  </Alert>
-                )}
-              </div>
-            </Fade>
-
-            <Fade in={showError}>
-              <div>
-                {showError && (
-                  <Alert variant="danger" transition={false}>
-                    ❌ Oops! Something went wrong. Try again.
-                  </Alert>
-                )}
-              </div>
-            </Fade>
+            {!state.submitting && (state.succeeded || state.errors) && (
+              <SubmissionAlert succeeded={state.succeeded} />
+            )}
 
             <Form ref={formRef} onSubmit={handleSubmit} className="contact-form">
               <Form.Group className="mb-3" controlId="name">
@@ -89,9 +75,7 @@ export default function Contact() {
                   className="contact-input"
                   required
                 />
-                {Array.isArray(state.errors) && (
-                  <ValidationError prefix="Name" field="name" errors={state.errors} />
-                )}
+                <ValidationError prefix="Name" field="name" errors={state.errors} />
               </Form.Group>
 
               <Form.Group className="mb-3" controlId="email">
@@ -103,9 +87,7 @@ export default function Contact() {
                   className="contact-input"
                   required
                 />
-                {Array.isArray(state.errors) && (
-                  <ValidationError prefix="Email" field="email" errors={state.errors} />
-                )}
+                <ValidationError prefix="Email" field="email" errors={state.errors} />
               </Form.Group>
 
               <Form.Group className="mb-3" controlId="message">
@@ -118,9 +100,7 @@ export default function Contact() {
                   className="contact-input"
                   required
                 />
-                {Array.isArray(state.errors) && (
-                  <ValidationError prefix="Message" field="message" errors={state.errors} />
-                )}
+                <ValidationError prefix="Message" field="message" errors={state.errors} />
               </Form.Group>
 
               <Button
