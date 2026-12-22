@@ -1,3 +1,6 @@
+import { education } from "../data/education";
+import { profile, hobbies } from "../data/profile";
+import ProfileList from "./ProfileList";
 import ProfilePage from "./ProfilePage";
 import "./About.css";
 
@@ -6,62 +9,30 @@ export default function About() {
     <ProfilePage id="about" title="About Me">
       <div className="profile-card">
         <p>
-          I am a Computer Science and Engineering (AI & ML) graduate passionate about
-          solving problems with technology. I am currently working as a Programmer Analyst Trainee at Cognizant, where I am gaining valuable experience in Quality Engineering and Assurance (QEA) domain.
+          {profile.about}
           <br /><br />
-          I enjoy learning new technologies and applying them to build full stack
-          applications. In my free time, I like reading science novels, playing
-          piano and exploring video games.
+          {profile.interests}
         </p>
       </div>
 
-      {/* Education Section */}
       <div className="profile-card mt-5">
         <h3>Education</h3>
         <div className="timeline">
-        <div className="timeline-item">
-          <div className="timeline-dot"></div>
-          <div className="timeline-content">
-            <h4>B.Tech in Computer Science (AI & ML)</h4>
-            <span className="timeline-date">2022 – 2026</span>
-            <p>Rajarambapu Institute of Technology, Ishwarpur</p>
-            <p>7.56 CGPA</p>
-          </div>
-        </div>
-
-        <div className="timeline-item">
-          <div className="timeline-dot"></div>
-          <div className="timeline-content">
-            <h4>Higher Secondary (PCM)</h4>
-            <span className="timeline-date">2020 – 2022</span>
-            <p>Shri Hanumantrao Chate Jr. College of Science, Satara</p>
-            <p>74%</p>
-          </div>
-        </div>
-
-        <div className="timeline-item">
-          <div className="timeline-dot"></div>
-          <div className="timeline-content">
-            <h4>Secondary School</h4>
-            <span className="timeline-date">2014 – 2020</span>
-            <p>Maharaja Sayajirao Vidyalaya, Satara</p>
-            <p>93.60%</p>
-          </div>
-        </div>
+          {education.map(({ title, dates, institution, result }) => (
+            <div key={title} className="timeline-item">
+              <div className="timeline-dot"></div>
+              <div className="timeline-content">
+                <h4>{title}</h4>
+                <span className="timeline-date">{dates}</span>
+                <p>{institution}</p>
+                <p>{result}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Hobbies Section */}
-      <div className="profile-card mt-5">
-        <h3>Hobbies</h3>
-        <ul className="skills">
-          <li>Reading Science Novels</li>
-          <li>Playing Piano</li>
-          <li>Playing Video Games</li>
-          <li>Watching Tech Videos</li>
-          <li>Exploring New Technologies</li>
-        </ul>
-      </div>
+      <ProfileList title="Hobbies" items={hobbies} />
     </ProfilePage>
   );
 }

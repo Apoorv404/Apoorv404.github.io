@@ -36,8 +36,10 @@ Open the URL printed by Vite, usually [http://localhost:5173](http://localhost:5
 ## Update the portfolio
 
 - **Navigation** — [App.jsx](src/App.jsx) defines the page order and loads each page on demand. Hash links such as `#/projects` work on GitHub Pages without server redirects.
-- **Projects** — Edit `featuredProjects` in [Projects.jsx](src/components/Projects.jsx). Store preview images in [public/projects](public/projects). The current images are 1200 × 630 pixels.
-- **Work and credentials** — Update [Experience.jsx](src/components/Experience.jsx) and [Certifications.jsx](src/components/Certifications.jsx) with the newest entries first.
+- **Projects** — Edit `featuredProjects` or `otherProjects` in [projects.js](src/data/projects.js). Featured cards use 1200 × 630 images from [public/projects](public/projects) and descriptive alt text. Omit `demo` to disable the Live Demo button.
+- **Work and credentials** — Keep [experience](src/data/experience.js) and [certifications](src/data/certifications.js) in reverse chronological order. The certifications file also lists achievement badges.
+- **Profile** — Edit [profile.js](src/data/profile.js) for the introduction, résumé link, rotating roles, logos, hobbies, and contact details. Update [education](src/data/education.js) and [footer links](src/data/socialLinks.js) separately.
+- **Tech stack** — Keep skill names consistent across the groups, connections, and examples in [techStack.js](src/data/techStack.js).
 - **Contact** — The form uses Formspree. If you fork the site, replace the form ID in [Contact.jsx](src/components/Contact.jsx) with your own before testing submissions.
 
 ## Optional visitor counter

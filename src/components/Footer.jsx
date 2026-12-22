@@ -1,7 +1,8 @@
 import { Container, Dropdown } from "react-bootstrap";
-import { FaGithub, FaLinkedin, FaHackerrank, FaMugHot } from "react-icons/fa";
-import { SiBuymeacoffee, SiLeetcode } from "react-icons/si";
+import { FaMugHot } from "react-icons/fa";
 import { FiArrowUpRight, FiEye } from "react-icons/fi";
+import { profile } from "../data/profile";
+import { socialLinks, supportLinks } from "../data/socialLinks";
 import "./Footer.css";
 
 function SupportMenu() {
@@ -19,16 +20,13 @@ function SupportMenu() {
       </Dropdown.Toggle>
       <Dropdown.Menu className="support-menu">
         <Dropdown.Header>Choose a platform</Dropdown.Header>
-        <Dropdown.Item href="https://buymeachai.in/apoorv" target="_blank" rel="noreferrer">
-          <FaMugHot aria-hidden="true" color="#ffad66" />
-          Buy Me a Chai
-          <FiArrowUpRight aria-hidden="true" />
-        </Dropdown.Item>
-        <Dropdown.Item href="https://buymeacoffee.com/apoorvjadhav" target="_blank" rel="noreferrer">
-          <SiBuymeacoffee aria-hidden="true" color="#ffdd00" />
-          Buy Me a Coffee
-          <FiArrowUpRight aria-hidden="true" />
-        </Dropdown.Item>
+        {supportLinks.map(({ label, href, icon: Icon, color }) => (
+          <Dropdown.Item key={href} href={href} target="_blank" rel="noreferrer">
+            <Icon aria-hidden="true" color={color} />
+            {label}
+            <FiArrowUpRight aria-hidden="true" />
+          </Dropdown.Item>
+        ))}
       </Dropdown.Menu>
     </Dropdown>
   );
@@ -39,14 +37,15 @@ export default function Footer({ totalVisits }) {
     <footer className="footer py-4">
       <Container className="text-center">
         <div className="social-links mb-3">
-          <a href="https://github.com/apoorv404" target="_blank" rel="noreferrer"><FaGithub /></a>
-          <a href="https://linkedin.com/in/apoorv-jadhav404" target="_blank" rel="noreferrer"><FaLinkedin /></a>
-          <a href="https://www.hackerrank.com/profile/Apoorv404" target="_blank" rel="noreferrer"><FaHackerrank /></a>
-          <a href="https://leetcode.com/u/Apoorv404" target="_blank" rel="noreferrer"><SiLeetcode /></a>
+          {socialLinks.map(({ label, href, icon: Icon }) => (
+            <a key={href} href={href} target="_blank" rel="noreferrer" aria-label={label}>
+              <Icon aria-hidden="true" />
+            </a>
+          ))}
           <SupportMenu />
         </div>
         <p className="footer-meta">
-          <span>© {new Date().getFullYear()} Apoorv Jadhav</span>
+          <span>© {new Date().getFullYear()} {profile.fullName}</span>
           {totalVisits != null && (
             <span className="visit-count">
               <FiEye aria-hidden="true" />

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Container, Row, Col, Form, Button, Alert, Fade } from "react-bootstrap";
 import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
 import { useForm, ValidationError } from "@formspree/react";
+import { profile } from "../data/profile";
 import AnimatedTitle from "./AnimatedTitle";
 import "./Contact.css";
 
@@ -46,17 +47,17 @@ export default function Contact() {
 
             <div className="contact-item mt-4">
               <FaEnvelope className="icon" />
-              <a href="mailto:jadhavapoorv2244@gmail.com">jadhavapoorv2244@gmail.com</a>
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
             </div>
 
             <div className="contact-item">
               <FaPhoneAlt className="icon" />
-              <span>+91 8983441795</span>
+              <span>{profile.phone}</span>
             </div>
 
             <div className="contact-item">
               <FaMapMarkerAlt className="icon" />
-              <span>Satara, Maharashtra, India</span>
+              <span>{profile.location}</span>
             </div>
           </Col>
 
