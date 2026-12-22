@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Container, Button } from "react-bootstrap";
 import { heroLogos, profile, roles } from "../data/profile";
+import useRoleRotation from "../hooks/useRoleRotation";
 import "./Hero.css";
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
+  const role = useRoleRotation(roles);
   const [logoMotion] = useState(() =>
     heroLogos.map(() => {
       const duration = 6 + Math.random() * 5;
@@ -14,29 +15,6 @@ export default function Hero() {
       };
     }),
   );
-
-  useEffect(() => {
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let intervalId;
-
-    const updateRotation = () => {
-      window.clearInterval(intervalId);
-
-      if (!motionPreference.matches) {
-        intervalId = window.setInterval(() => {
-          setRoleIndex((currentIndex) => (currentIndex + 1) % roles.length);
-        }, 3500);
-      }
-    };
-
-    updateRotation();
-    motionPreference.addEventListener("change", updateRotation);
-
-    return () => {
-      window.clearInterval(intervalId);
-      motionPreference.removeEventListener("change", updateRotation);
-    };
-  }, []);
 
   return (
     <section id="hero" className="hero-section" data-aos="fade-up">
@@ -60,7 +38,7 @@ export default function Hero() {
           Hi, I'm <span className="gradient-name">{profile.firstName}</span>
         </h1>
         <h2 className="hero-subtitle mb-3">
-          <span key={roles[roleIndex]} className="role">{roles[roleIndex]}</span> <span className="at-symbol">@</span>
+          <span key={role} className="role">{role}</span> <span className="at-symbol">@</span>
           <a href={profile.employerUrl} target="_blank" rel="noopener noreferrer">{profile.employer}</a>
         </h2>
         <p className="hero-description">{profile.introduction}</p>

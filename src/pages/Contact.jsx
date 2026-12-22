@@ -3,7 +3,7 @@ import { Container, Row, Col, Form, Button, Alert, Fade } from "react-bootstrap"
 import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
 import { useForm, ValidationError } from "@formspree/react";
 import { profile } from "../data/profile";
-import AnimatedTitle from "./AnimatedTitle";
+import AnimatedTitle from "../components/AnimatedTitle";
 import "./Contact.css";
 
 function SubmissionAlert({ succeeded }) {

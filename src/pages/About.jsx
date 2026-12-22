@@ -1,7 +1,7 @@
 import { education } from "../data/education";
 import { profile, hobbies } from "../data/profile";
-import ProfileList from "./ProfileList";
-import ProfilePage from "./ProfilePage";
+import ProfileList from "../components/ProfileList";
+import ProfilePage from "../components/ProfilePage";
 import "./About.css";
 
 export default function About() {

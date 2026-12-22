@@ -1,7 +1,7 @@
 import { Container, Row, Col } from "react-bootstrap";
 import { featuredProjects, otherProjects } from "../data/projects";
-import AnimatedTitle from "./AnimatedTitle";
-import ProjectCard from "./ProjectCard";
+import AnimatedTitle from "../components/AnimatedTitle";
+import ProjectCard from "../components/ProjectCard";
 import "./Projects.css";
 
 function ProjectRow({ projects, featured = false }) {

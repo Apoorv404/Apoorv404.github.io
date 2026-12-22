@@ -1,7 +1,7 @@
 import { FiExternalLink } from "react-icons/fi";
 import { achievements, certifications } from "../data/certifications";
-import ProfileList from "./ProfileList";
-import ProfilePage from "./ProfilePage";
+import ProfileList from "../components/ProfileList";
+import ProfilePage from "../components/ProfilePage";
 import "./Certifications.css";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {

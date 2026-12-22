@@ -1,5 +1,5 @@
 import { roles } from "../data/experience";
-import ProfilePage from "./ProfilePage";
+import ProfilePage from "../components/ProfilePage";
 import "./Experience.css";
 
 export default function Experience() {
