@@ -20,7 +20,6 @@ export default function About() {
         <div className="timeline">
           {education.map(({ title, dates, institution, result }) => (
             <div key={title} className="timeline-item">
-              <div className="timeline-dot"></div>
               <div className="timeline-content">
                 <h4>{title}</h4>
                 <span className="timeline-date">{dates}</span>

@@ -3,6 +3,7 @@ import AOS from "aos";
 import AppNavbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Background from "./components/Background";
+import PageErrorBoundary from "./components/PageErrorBoundary";
 import useNavigation from "./hooks/useNavigation";
 import useVisits from "./hooks/useVisits";
 import Home from "./pages/Home";
@@ -38,15 +39,17 @@ export default function App() {
 
       <Layout>
         <main className="page-content">
-          <Suspense
-            fallback={
-              <div className="text-center py-5" role="status" aria-live="polite">
-                Loading...
-              </div>
-            }
-          >
-            <Page />
-          </Suspense>
+          <PageErrorBoundary key={activeSection}>
+            <Suspense
+              fallback={
+                <div className="text-center py-5" role="status" aria-live="polite">
+                  Loading...
+                </div>
+              }
+            >
+              <Page />
+            </Suspense>
+          </PageErrorBoundary>
         </main>
         <Footer totalVisits={totalVisits} />
       </Layout>

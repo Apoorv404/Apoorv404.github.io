@@ -29,9 +29,13 @@ Open the URL printed by Vite, usually [http://localhost:5173](http://localhost:5
 
 | Command | Purpose |
 | --- | --- |
+| `npm run lint` | Check JavaScript and JSX with ESLint. |
+| `npm test` | Run unit tests for visit recording, read-only refreshes, and error handling. |
 | `npm run build` | Build the production site in `dist/`. |
+| `npm run test:e2e` | Test navigation, responsive layouts, browser history, and page recovery against the production build. |
 | `npm run preview` | Serve the production build locally after building. |
-| `node --test tests/visits.test.js` | Check visit recording, read-only refreshes, and error handling. |
+
+Run `npm run build` before `npm run test:e2e`. Playwright starts its own preview server on `127.0.0.1:4173` and uses Google Chrome locally. The browser tests intercept visitor requests so they don’t count as real visits.
 
 ## Update the portfolio
 
@@ -58,7 +62,9 @@ With read-only mode off, [the counter](src/visits.js) records one `POST /api/vis
 
 Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. To enable the production counter, set the repository variable `VITE_API_URL` before building.
 
-The [deployment workflow](.github/workflows/deploy.yml) builds and publishes `dist/` on pushes to `main`. For a manual deployment, open **Actions → Deploy Vite App to GitHub Pages → Run workflow** and select `main`.
+The [deployment workflow](.github/workflows/deploy.yml) runs on pushes to `main` unless the changes are limited to Markdown files and the root `LICENSE`. It runs ESLint and unit tests, builds the site, then tests the production build in headless Chromium. It publishes `dist/` only after all checks pass.
+
+For a manual deployment, open **Actions → Deploy Vite App to GitHub Pages → Run workflow** and select `main`.
 
 ## Contributing
 

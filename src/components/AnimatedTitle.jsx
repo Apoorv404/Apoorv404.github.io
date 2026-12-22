@@ -1,9 +1,4 @@
-import {
-  createElement,
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
+import { useEffect, useRef, useState } from "react";
 import "./AnimatedTitle.css";
 
 export default function AnimatedTitle({
@@ -12,15 +7,10 @@ export default function AnimatedTitle({
   children,
 }) {
   const title = String(children);
-  const [titleElement, setTitleElement] = useState(null);
+  const titleRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
-  const titleRef = useCallback((element) => setTitleElement(element), []);
 
   useEffect(() => {
-    if (!titleElement) {
-      return undefined;
-    }
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -31,30 +21,28 @@ export default function AnimatedTitle({
       { threshold: 0.2 },
     );
 
-    observer.observe(titleElement);
+    observer.observe(titleRef.current);
     return () => observer.disconnect();
-  }, [titleElement]);
+  }, [Tag]);
 
-  return createElement(
-    Tag,
-    {
-      ref: titleRef,
-      className: `animated-title ${isVisible ? "is-visible" : ""} ${className}`.trim(),
-      "aria-label": title,
-    },
-    Array.from(title).map((character, index) =>
-      createElement(
-        "span",
-        {
-          key: `${character}-${index}`,
-          className: character === " "
+  return (
+    <Tag
+      ref={titleRef}
+      className={`animated-title ${isVisible ? "is-visible" : ""} ${className}`.trim()}
+      aria-label={title}
+    >
+      {Array.from(title, (character, index) => (
+        <span
+          key={`${character}-${index}`}
+          className={character === " "
             ? "animated-title-space"
-            : "animated-title-letter",
-          "aria-hidden": "true",
-          style: { animationDelay: `${index * 35}ms` },
-        },
-        character === " " ? "\u00a0" : character,
-      ),
-    ),
+            : "animated-title-letter"}
+          aria-hidden="true"
+          style={{ animationDelay: `${index * 35}ms` }}
+        >
+          {character === " " ? "\u00a0" : character}
+        </span>
+      ))}
+    </Tag>
   );
 }
