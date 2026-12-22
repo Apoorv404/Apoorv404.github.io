@@ -1,6 +1,7 @@
 import { FiExternalLink, FiTrello } from "react-icons/fi";
 import { SiDocker, SiPython, SiSelenium, SiUbuntu } from "react-icons/si";
 import ProfilePage from "./ProfilePage";
+import "./Certifications.css";
 
 const certifications = [
   {

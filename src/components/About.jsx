@@ -1,4 +1,5 @@
 import ProfilePage from "./ProfilePage";
+import "./About.css";
 
 export default function About() {
   return (

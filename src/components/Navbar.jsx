@@ -1,4 +1,5 @@
 import { Navbar, Nav, Container } from "react-bootstrap";
+import "./Navbar.css";
 
 export default function AppNavbar({ sections, activeSection }) {
   return (

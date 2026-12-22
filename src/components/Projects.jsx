@@ -1,6 +1,7 @@
 import { Container, Card, Row, Col, Button } from "react-bootstrap";
 import { FiExternalLink, FiGithub, FiStar } from "react-icons/fi";
 import AnimatedTitle from "./AnimatedTitle";
+import "./Projects.css";
 
 const featuredProjects = [
   {

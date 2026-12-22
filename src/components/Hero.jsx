@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Container, Button } from "react-bootstrap";
+import "./Hero.css";
 
 const roles = [
   "Programmer Analyst Trainee",

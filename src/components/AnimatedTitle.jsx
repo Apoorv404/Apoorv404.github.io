@@ -4,6 +4,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import "./AnimatedTitle.css";
 
 export default function AnimatedTitle({
   as: Tag = "h2",

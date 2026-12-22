@@ -2,6 +2,7 @@ import { Container, Dropdown } from "react-bootstrap";
 import { FaGithub, FaLinkedin, FaHackerrank, FaMugHot } from "react-icons/fa";
 import { SiBuymeacoffee, SiLeetcode } from "react-icons/si";
 import { FiArrowUpRight, FiEye } from "react-icons/fi";
+import "./Footer.css";
 
 function SupportMenu() {
   return (

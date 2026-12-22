@@ -1,3 +1,5 @@
+import "./Background.css";
+
 const particles = Array.from({ length: 100 }, (_, index) => {
   const duration = 18 + ((index * 13) % 28);
   const delay = -((index * 17) % duration);

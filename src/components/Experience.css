@@ -1,0 +1,65 @@
+.experience-timeline {
+  margin: 0 auto 0.5rem;
+  padding: 0 0 0 0.5rem;
+  max-width: 46rem;
+  list-style: none;
+  text-align: left;
+}
+
+.experience-timeline > li {
+  position: relative;
+  border-left: 2px solid rgb(255 204 0 / 60%);
+  padding-left: clamp(1rem, 3vw, 1.75rem);
+}
+
+.experience-timeline > li:not(:last-child) {
+  padding-bottom: 2rem;
+}
+
+.experience-timeline > li::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px var(--bg);
+}
+
+.experience-timeline header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.experience-timeline h3 {
+  margin: 0;
+}
+
+.experience-timeline ul li::marker {
+  color: var(--accent);
+}
+
+.experience-timeline .timeline-date {
+  margin: 0;
+}
+
+.experience-timeline p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.experience-timeline ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+  color: #ddd;
+  list-style: disc;
+}
+
+.experience-timeline ul li + li {
+  margin-top: 0.5rem;
+}

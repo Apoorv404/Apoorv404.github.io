@@ -1,0 +1,109 @@
+.footer {
+  background-color: #111;
+  color: var(--text);
+  padding: 40px 20px;
+  border-top: 1px solid var(--card-border);
+}
+
+.social-links {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.social-links > a,
+.support-toggle {
+  color: var(--text);
+  font-size: 2.2rem;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.social-links > a:hover,
+.support-toggle:hover {
+  color: var(--accent);
+  transform: scale(1.2);
+}
+
+.support-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.support-toggle.show { color: var(--accent); }
+
+.support-menu {
+  --bs-dropdown-bg: var(--surface);
+  --bs-dropdown-border-color: #414141;
+  --bs-dropdown-border-radius: 1rem;
+  --bs-dropdown-header-color: var(--muted);
+  --bs-dropdown-link-color: var(--text);
+  --bs-dropdown-link-hover-bg: #303030;
+  --bs-dropdown-link-hover-color: var(--accent);
+  --bs-dropdown-link-active-bg: #303030;
+  --bs-dropdown-link-active-color: var(--accent);
+  min-width: min(15rem, 94vw);
+  padding: 0.5rem;
+  box-shadow: 0 10px 32px #0009;
+  z-index: 1010;
+}
+
+.support-menu .dropdown-header {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.support-menu .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.support-menu svg:first-child { font-size: 1.25rem; }
+.support-menu svg:last-child { margin-left: auto; }
+
+.footer p {
+  margin: 12px 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  color: #dcdcdc;
+}
+
+.footer-meta,
+.visit-count {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.visit-count {
+  margin-left: 0.5rem;
+  padding-left: 1rem;
+  border-left: 1px solid #444;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.visit-count svg,
+.visit-count strong {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 576px) {
+  .social-links {
+    gap: min(30px, 8vw);
+  }
+  .social-links > a,
+  .support-toggle { font-size: 1.9rem; }
+  .footer-meta { flex-direction: column; }
+  .visit-count { margin: 0; padding: 0; border: 0; }
+}

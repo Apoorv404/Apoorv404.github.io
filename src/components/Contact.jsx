@@ -3,6 +3,7 @@ import { Container, Row, Col, Form, Button, Alert, Fade } from "react-bootstrap"
 import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
 import { useForm, ValidationError } from "@formspree/react";
 import AnimatedTitle from "./AnimatedTitle";
+import "./Contact.css";
 
 function SubmissionAlert({ succeeded }) {
   const [visible, setVisible] = useState(true);

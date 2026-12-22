@@ -1,4 +1,5 @@
 import AnimatedTitle from "./AnimatedTitle";
+import "./ProfilePage.css";
 
 export default function ProfilePage({ id, title, children }) {
   return (
