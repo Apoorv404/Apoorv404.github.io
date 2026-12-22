@@ -69,13 +69,16 @@ test("direct links, browser history and unknown routes", async ({ page }) => {
 });
 
 test("a failed page download leaves navigation available and reload recovers", async ({ page }) => {
-  await page.route("**/assets/Projects-*.js", route => route.abort(), { times: 1 });
+  const projectsScript = "**/assets/Projects-*.js";
+  await page.route(projectsScript, route => route.abort());
   await page.goto("/#/projects");
   const alert = page.getByRole("alert");
   await expect(alert).toContainText("This page couldn’t load");
   await page.getByRole("link", { name: "About", exact: true }).click();
   await expect(page.locator("#about")).toBeVisible();
   await page.goBack();
+  await expect(alert).toBeVisible();
+  await page.unroute(projectsScript);
   await alert.getByRole("button", { name: "Reload page" }).click();
   await expect(page.locator("#projects")).toBeVisible();
 });
