@@ -1,18 +1,18 @@
 # Apoorv Jadhav’s portfolio
 
-[**Visit the portfolio**](https://apoorv404.github.io/) · [About](https://apoorv404.github.io/#/about) · [Experience](https://apoorv404.github.io/#/experience) · [Projects](https://apoorv404.github.io/#/projects) · [Certifications](https://apoorv404.github.io/#/certifications) · [Contact](https://apoorv404.github.io/#/contact)
+[**Visit the portfolio**](https://apoorvjadhav.is-a.dev/) · [About](https://apoorvjadhav.is-a.dev/#/about) · [Experience](https://apoorvjadhav.is-a.dev/#/experience) · [Projects](https://apoorvjadhav.is-a.dev/#/projects) · [Certifications](https://apoorvjadhav.is-a.dev/#/certifications) · [Contact](https://apoorvjadhav.is-a.dev/#/contact)
 
 I built this portfolio with React 19, React Bootstrap, and Vite. On the home page, you can download my résumé or select a skill to see which tools I use together. About covers my education and interests. Experience has my work timeline, and Certifications groups my credentials and achievements.
 
 ## Featured projects
 
-| [InkMyCV](https://inkmycv.onrender.com/) | [TomaTidy](https://apoorv404.github.io/TomaTidy/) |
+| [InkMyCV](https://inkmycv.onrender.com/) | [TomaTidy](https://apoorvjadhav.is-a.dev/TomaTidy/) |
 | --- | --- |
-| [![InkMyCV résumé preview with an ATS score and AI feedback](public/projects/inkmycv.png)](https://inkmycv.onrender.com/) | [![TomaTidy Pomodoro timer and task checklist](public/projects/tomatidy.png)](https://apoorv404.github.io/TomaTidy/) |
+| [![InkMyCV résumé preview with an ATS score and AI feedback](public/projects/inkmycv.png)](https://inkmycv.onrender.com/) | [![TomaTidy Pomodoro timer and task checklist](public/projects/tomatidy.png)](https://apoorvjadhav.is-a.dev/TomaTidy/) |
 | Build a résumé, check ATS readiness, and export a watermark-free PDF. | Organize tasks on a Kanban board and work in Pomodoro sessions with notes and reminders. |
-| [Live demo](https://inkmycv.onrender.com/) · [Source code](https://github.com/Apoorv404/InkMyCV) | [Live demo](https://apoorv404.github.io/TomaTidy/) · [Source code](https://github.com/Apoorv404/TomaTidy) |
+| [Live demo](https://inkmycv.onrender.com/) · [Source code](https://github.com/Apoorv404/InkMyCV) | [Live demo](https://apoorvjadhav.is-a.dev/TomaTidy/) · [Source code](https://github.com/Apoorv404/TomaTidy) |
 
-The [Projects page](https://apoorv404.github.io/#/projects) also includes a quantum image classifier, a workout tracker, and a Wi-Fi speed complaint bot.
+The [Projects page](https://apoorvjadhav.is-a.dev/#/projects) also includes a quantum image classifier, a workout tracker, and a Wi-Fi speed complaint bot.
 
 ## Run locally
 

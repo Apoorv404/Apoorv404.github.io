@@ -12,7 +12,7 @@ export const featuredProjects = [
     image: "/projects/tomatidy.png",
     alt: "Illustrated tomato timer set to 25 minutes beside a task checklist",
     description: "Plan your day on a Kanban board, set reminders, and keep notes alongside your tasks. Start a Pomodoro timer when you’re ready to focus.",
-    demo: "https://apoorv404.github.io/TomaTidy/",
+    demo: "https://apoorvjadhav.is-a.dev/TomaTidy/",
     github: "https://github.com/Apoorv404/TomaTidy",
   },
 ];
