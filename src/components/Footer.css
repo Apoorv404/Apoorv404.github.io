@@ -15,9 +15,16 @@
 
 .social-links > a,
 .support-toggle {
+  display: flex;
   color: var(--text);
   font-size: 2.2rem;
   transition: color 0.3s ease, transform 0.2s ease;
+}
+
+/* The wide GeeksforGeeks mark fills only half its square SVG. */
+.social-links a[aria-label="GeeksforGeeks"] svg {
+  width: 1.45em;
+  height: 1.45em;
 }
 
 .social-links > a:hover,
@@ -100,7 +107,7 @@
 
 @media (max-width: 576px) {
   .social-links {
-    gap: min(30px, 8vw);
+    gap: 5vw;
   }
   .social-links > a,
   .support-toggle { font-size: 1.9rem; }
