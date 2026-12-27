@@ -8,8 +8,8 @@ I built this portfolio with React 19, React Bootstrap, and Vite. On the home pag
 
 | [InkMyCV](https://inkmycv.onrender.com/) | [TomaTidy](https://apoorvjadhav.is-a.dev/TomaTidy/) |
 | --- | --- |
-| [![InkMyCV résumé preview with an ATS score and AI feedback](public/projects/inkmycv.png)](https://inkmycv.onrender.com/) | [![TomaTidy Pomodoro timer and task checklist](public/projects/tomatidy.png)](https://apoorvjadhav.is-a.dev/TomaTidy/) |
-| Build a résumé, check ATS readiness, and export a watermark-free PDF. | Organize tasks on a Kanban board and work in Pomodoro sessions with notes and reminders. |
+| [![InkMyCV résumé preview with an ATS score and AI feedback](public/projects/inkmycv.png)](https://inkmycv.onrender.com/) | [![TomaTidy Kanban board, daily planner and Pomodoro timer](public/projects/tomatidy.png)](https://apoorvjadhav.is-a.dev/TomaTidy/) |
+| Build a résumé, check ATS readiness, and export a watermark-free PDF. | Organize tasks on a Kanban board, schedule time in a daily planner, and focus with a Pomodoro timer. |
 | [Live demo](https://inkmycv.onrender.com/) · [Source code](https://github.com/Apoorv404/InkMyCV) | [Live demo](https://apoorvjadhav.is-a.dev/TomaTidy/) · [Source code](https://github.com/Apoorv404/TomaTidy) |
 
 The [Projects page](https://apoorvjadhav.is-a.dev/#/projects) also includes a quantum image classifier, a workout tracker, and a Wi-Fi speed complaint bot.
